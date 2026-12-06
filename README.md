@@ -1,3 +1,5 @@
+![Les Tablettes de Champollion](logo/logo-banniere.png)
+
 # Les Tablettes de Champollion
 
 Application web d'apprentissage de la lecture (CP), en **un seul fichier `index.html`**, sans dépendance, hors ligne.
@@ -31,3 +33,6 @@ Glisser-déposer au doigt (événements tactiles réels), sauvegarde après rech
 Dans GitHub : **Settings → Pages → Build and deployment → Source : Deploy from a branch → `main` / `/ (root)`**.
 L'appli est alors servie en https à l'adresse `https://esapll.github.io/jeux-apprentissage-lecture-/`
 (le https permet aussi l'enregistrement de la voix au micro sur iPad).
+
+## Logo
+Dans `logo/` : `logo.svg` (icône vectorielle), `logo-banniere.svg` / `.png` (logo + nom), et les icônes PNG 1024, 512, 192, 180 (écran d'accueil iPad) et 32 px.

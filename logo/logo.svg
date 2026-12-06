@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Les Tablettes de Champollion">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f46a8"/><stop offset="1" stop-color="#141d45"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.52" r="0.5">
+      <stop offset="0" stop-color="#fcd34d" stop-opacity=".75"/><stop offset=".55" stop-color="#f59e0b" stop-opacity=".25"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pierre" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e7c4"/><stop offset="1" stop-color="#d8bb84"/>
+    </linearGradient>
+    <linearGradient id="chapeau" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8c58a"/><stop offset="1" stop-color="#b98d4f"/>
+    </linearGradient>
+  </defs>
+  <!-- fond : nuit d'Égypte -->
+  <rect width="512" height="512" rx="112" fill="url(#ciel)"/>
+  <circle cx="256" cy="270" r="250" fill="url(#halo)"/>
+  <g fill="#fde68a">
+    <circle cx="86" cy="96" r="5"/><circle cx="430" cy="84" r="4"/><circle cx="452" cy="170" r="3"/><circle cx="62" cy="200" r="3"/>
+    <path d="M412 120 l7 17 l17 7 l-17 7 l-7 17 l-7 -17 l-17 -7 l17 -7z"/>
+    <path d="M96 420 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z"/>
+  </g>
+  <!-- tablette de pierre -->
+  <g transform="rotate(-5 256 290)">
+    <path d="M118 176 Q116 160 132 158 L382 150 Q398 150 400 166 L410 392 Q411 408 395 409 L134 414 Q118 414 118 398 Z" fill="#7a5a34" transform="translate(8 12)" opacity=".55"/>
+    <path d="M118 176 Q116 160 132 158 L382 150 Q398 150 400 166 L410 392 Q411 408 395 409 L134 414 Q118 414 118 398 Z" fill="url(#pierre)" stroke="#a5824f" stroke-width="6"/>
+    <path d="M140 182 L380 175 L388 388 L142 392 Z" fill="none" stroke="#c9a66b" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <path d="M406 352 l-16 8 l8 14 l-14 14" fill="none" stroke="#a5824f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(-12 0)">
+    <!-- m (consonne, bleu) -->
+    <path d="M166 344 V258 M166 286 Q166 256 196 256 Q222 256 222 286 V344 M222 286 Q222 256 252 256 Q278 256 278 286 V344"
+          fill="none" stroke="#1d4ed8" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- a scolaire (voyelle, rouge) -->
+    <circle cx="335" cy="300" r="37" fill="none" stroke="#d62020" stroke-width="28"/>
+    <path d="M372 260 V344" stroke="#d62020" stroke-width="28" stroke-linecap="round"/>
+    </g>
+    <!-- arc syllabique -->
+    <path d="M160 372 Q270 420 380 372" fill="none" stroke="#7a5a34" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <!-- chapeau d'explorateur -->
+  <g transform="rotate(-18 150 150)">
+    <ellipse cx="150" cy="168" rx="92" ry="20" fill="#8a6236"/>
+    <ellipse cx="150" cy="162" rx="92" ry="20" fill="url(#chapeau)"/>
+    <path d="M100 162 Q104 98 150 96 Q196 98 200 162 Z" fill="url(#chapeau)"/>
+    <path d="M102 146 Q150 158 198 146 L199 160 Q150 172 101 160 Z" fill="#6b4423"/>
+    <path d="M128 110 Q150 100 170 108" stroke="#fff3d6" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <!-- son complexe (vert) : petit "ou" sur la pierre -->
+  <g transform="rotate(-5 256 290)">
+    <circle cx="350" cy="202" r="12" fill="none" stroke="#0f8a3c" stroke-width="8"/>
+    <path d="M370 190 V204 Q370 214 380 214 Q390 214 390 204 V190 M390 204 V214" fill="none" stroke="#0f8a3c" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

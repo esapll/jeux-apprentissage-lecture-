@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="Les Tablettes de Champollion">
+  <rect width="1200" height="400" rx="48" fill="#ecd9a6"/>
+  <rect x="14" y="14" width="1172" height="372" rx="38" fill="none" stroke="#c9a227" stroke-width="8"/>
+  <rect x="30" y="30" width="1140" height="340" rx="30" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+  <image href="logo.svg" x="60" y="56" width="288" height="288"/>
+  <text x="392" y="178" font-family="Georgia,'Times New Roman',serif" font-size="58" font-weight="700" fill="#5b3a1e">Les Tablettes</text>
+  <text x="392" y="252" font-family="Georgia,'Times New Roman',serif" font-size="58" font-weight="700" fill="#5b3a1e">de Champollion</text>
+  <text x="394" y="314" font-family="Futura,'Century Gothic',Arial,sans-serif" font-size="32" fill="#1e3a8a">J'apprends à lire : <tspan fill="#d62020" font-weight="700">voyelles</tspan>, <tspan fill="#1d4ed8" font-weight="700">consonnes</tspan>, <tspan fill="#0f8a3c" font-weight="700">sons</tspan></text>
+</svg>
