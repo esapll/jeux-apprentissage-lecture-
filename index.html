@@ -452,6 +452,61 @@ table.niv td,table.niv th{padding:8px;border-bottom:1px solid #e7dcc6;text-align
 }
 .voile-conf{z-index:70;} .voile-conf h2{font-size:24px;text-align:center;}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;max-width:90vw;background:#2b2118;color:#fff;padding:14px 20px;border-radius:16px;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+
+/* ========================================================================
+   MATHS
+   ======================================================================== */
+.th-nombres{background:radial-gradient(circle at 18px 18px,rgba(253,224,71,.35) 0 4px,transparent 5px) 0 0/56px 56px,linear-gradient(#14786f,#0b4f4b);}
+.th-nombres20{background:radial-gradient(circle at 18px 18px,rgba(253,224,71,.35) 0 4px,transparent 5px) 0 0/56px 56px,linear-gradient(#5b2a9e,#341862);}
+.th-nombres .carte{border:12px solid #d4a636;box-shadow:inset 0 0 0 5px #0b4f4b,0 10px 30px rgba(0,0,0,.3);}
+.th-nombres20 .carte{border:12px solid #d4a636;box-shadow:inset 0 0 0 5px #341862,0 10px 30px rgba(0,0,0,.3);}
+.th-nombres .ruban{background:#0b4f4b;} .th-nombres20 .ruban{background:#4c1d95;}
+.piece.p-nombres10{background:linear-gradient(135deg,#1f8a83,#0b4f4b);} .piece.p-nombres20{background:linear-gradient(135deg,#7c3aed,#4c1d95);}
+.th-nombres .badge-adulte small,.th-nombres20 .badge-adulte small{color:#1f2937;}
+.mondes{display:flex;gap:6px;background:rgba(0,0,0,.3);padding:6px;border-radius:999px;flex:none;}
+.monde{min-height:70px;min-width:118px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:34px;padding:0 16px;background:transparent;color:#fde68a;cursor:pointer;}
+.monde span{font-size:20px;font-weight:800;}
+.monde.actif{background:linear-gradient(#fffdf6,#f3e5c4);color:#5b3a1e;box-shadow:0 4px 0 #8a6a45;}
+.titre{flex:1;min-width:0;display:flex;justify-content:center;} .titre svg{width:100%;max-width:620px;height:auto;max-height:80px;}
+.frise.maths .medaille{max-width:380px;}
+.calc{font-family:var(--police-lecture);font-weight:800;white-space:nowrap;color:#1f2937;} .calc .op{color:#c2410c;}
+.calcul{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:0 20px 16px;min-height:0;position:relative;}
+.calcul.taper{flex-direction:row;justify-content:center;gap:28px;}
+.calc-haut{display:flex;align-items:center;gap:24px;}
+.calcul .carte.grande.calc-carte{flex-direction:column;gap:3vh;height:min(52vh,460px);}
+.calcul.taper .carte.grande.calc-carte{width:min(44vw,600px);height:min(68vh,560px);}
+.operation{font-family:var(--police-lecture);font-weight:800;font-size:min(14vh,118px);line-height:1;color:#1f2937;white-space:nowrap;}
+.calcul.taper .operation{font-size:min(11vh,6.4vw);}
+.operation .op{color:#c2410c;}
+.trou{display:inline-block;min-width:1.3em;text-align:center;border-bottom:.07em dashed #b8a27a;color:#b8a27a;}
+.trou.saisi{color:#1f2937;} .trou.juste{color:#16a34a;border-color:#16a34a;} .trou.solution{color:#d97706;border-color:#d97706;}
+.trou.oups{animation:oups .6s;}
+.jetons{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+.cadre10{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;background:#efe3c8;border-radius:12px;border:3px solid #b8a27a;}
+.case-j{width:min(5vh,42px);height:min(5vh,42px);border-radius:7px;background:#fffaf0;display:flex;align-items:center;justify-content:center;}
+.case-j i{width:80%;height:80%;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;}
+.case-j i.j1{background:radial-gradient(circle at 35% 30%,#93c5fd,#1d4ed8);}
+.case-j i.j2{background:radial-gradient(circle at 35% 30%,#fdba74,#ea580c);}
+.case-j i.barre{opacity:.55;filter:grayscale(.6);}
+.case-j i.barre::after{content:"";position:absolute;left:-10%;right:-10%;top:45%;height:18%;background:#dc2626;transform:rotate(-40deg);border-radius:3px;}
+.reponses{display:flex;gap:26px;}
+.btn.reponse{min-width:150px;min-height:120px;font-size:66px;font-weight:800;font-family:var(--police-lecture);color:#1f2937;}
+.btn.reponse.juste{background:linear-gradient(#4ade80,#16a34a);border-color:#15803d;color:#fff;}
+.btn.reponse.eteint{opacity:.35;}
+.btn.reponse.oups{animation:oups .6s;}
+.clavier{display:grid;grid-template-columns:repeat(3,96px);gap:12px;}
+.clavier .btn{min-width:96px;min-height:84px;font-size:44px;font-weight:800;font-family:var(--police-lecture);color:#1f2937;}
+.clavier .btn.oui{color:#fff;}
+.suite{position:absolute;right:24px;bottom:18px;display:flex;gap:18px;z-index:5;}
+.carte-mode.mode-choisir,.bulle-consigne.mode-choisir{background:linear-gradient(165deg,#c084fc,#7e22ce);}
+.carte-mode.mode-taper,.bulle-consigne.mode-taper{background:linear-gradient(165deg,#2dd4bf,#0f766e);}
+.badge-mode.mode-choisir{background:#7e22ce;} .badge-mode.mode-taper{background:#0f766e;}
+@media (max-width:1100px){
+  .monde span{display:none;} .monde{min-width:80px;}
+  .clavier{grid-template-columns:repeat(3,84px);} .clavier .btn{min-width:84px;min-height:76px;}
+  .btn.reponse{min-width:124px;}
+}
 </style>
 </head>
 <body>
@@ -596,10 +651,49 @@ function analyserCarte(brut, niveau){
 /* Préparation : liste ordonnée des niveaux et analyse des cartes */
 const NIVEAUX = [];
 EPOQUES.forEach(ep => ep.niveaux.forEach(n => {
-  n.epoque = ep; n.index = NIVEAUX.length; NIVEAUX.push(n);
+  n.epoque = ep; n.domaine = 'lecture'; n.modes = ['lire', 'construire', 'ecrire'];
+  n.index = NIVEAUX.length; NIVEAUX.push(n);
   n.items = n.cartes.map(c => analyserCarte(c, n));
   n.exempleCarte = analyserCarte(n.exemple, n);
 }));
+
+/* ===========================================================================
+   1 bis. MATHS — 4 niveaux, cartes générées automatiquement
+   ---------------------------------------------------------------------------
+   op : '+' ou '-' ; max : plus grand nombre ; min : pour « jusqu'à 20 », on ne
+   garde que les calculs qui dépassent 10 (ceux jusqu'à 10 sont déjà aux niveaux 1-2).
+   =========================================================================== */
+const EPOQUES_MATHS = [
+  { id:'nombres10', nom:'Jusqu’à 10', theme:'th-nombres', niveaux:[
+    { id:'m1', nom:'Maths 1 — additions jusqu’à 10', op:'+', max:10, exemple:[3, '+', 4] },
+    { id:'m2', nom:'Maths 2 — soustractions jusqu’à 10', op:'-', max:10, exemple:[7, '-', 2] }
+  ]},
+  { id:'nombres20', nom:'Jusqu’à 20', theme:'th-nombres20', niveaux:[
+    { id:'m3', nom:'Maths 3 — additions jusqu’à 20', op:'+', max:20, min:11, exemple:[8, '+', 6] },
+    { id:'m4', nom:'Maths 4 — soustractions jusqu’à 20', op:'-', max:20, min:11, exemple:[15, '-', 7] }
+  ]}
+];
+function carteCalcul(niv, a, op, b){
+  const r = op === '+' ? a + b : a - b, mot = op === '+' ? 'plus' : 'moins';
+  return { id: `${niv.id}:${a}${op}${b}`, type:'calcul', a, b, op, signe: op === '+' ? '+' : '−', r,
+    texte: `${a} ${op} ${b}`, cle: `${a} ${mot} ${b}`, dire: `${a} ${mot} ${b}, ça fait combien ?`,
+    solution: `${a} ${mot} ${b}, ça fait ${r} !`, niveau: niv, mots: [], graphemes: [] };
+}
+function genererCalculs(niv){
+  const t = [], min = niv.min || 2;
+  for(let a = 1; a <= niv.max; a++) for(let b = 1; b <= niv.max; b++){
+    if(niv.op === '+'){ if(a + b <= niv.max && a + b >= min) t.push(carteCalcul(niv, a, '+', b)); }
+    else if(b < a && a >= min) t.push(carteCalcul(niv, a, '-', b));      // résultat toujours ≥ 1
+  }
+  return t;
+}
+EPOQUES_MATHS.forEach(ep => ep.niveaux.forEach(n => {
+  n.epoque = ep; n.domaine = 'maths'; n.modes = ['choisir', 'taper'];
+  n.index = NIVEAUX.length; NIVEAUX.push(n);
+  n.items = genererCalculs(n);
+  n.exempleCarte = carteCalcul(n, ...n.exemple);
+}));
+const TOUTES_EPOQUES = [...EPOQUES, ...EPOQUES_MATHS];
 const niveauParId = id => NIVEAUX.find(n => n.id === id);
 const carteParId = id => { const n = niveauParId(id.split(':')[0]); return n && n.items.find(c => c.id === id); };
 
@@ -612,7 +706,7 @@ const carteParId = id => { const n = niveauParId(id.split(':')[0]); return n && 
    S désigne toujours le profil actif ; S.reglages renvoie les réglages communs. */
 const CLE_STOCKAGE = 'champollion.v2', CLE_V1 = 'champollion.v1';
 let stockageOK = true, BASE = null, S = null;
-function reglagesDefaut(){ return { police:'imprimerie', majuscules:false, arcs:true, debit:0.8, voix:'', modele:true, effets:true }; }
+function reglagesDefaut(){ return { police:'imprimerie', majuscules:false, arcs:true, debit:0.8, voix:'', modele:true, effets:true, jetons:true, monde:'lecture' }; }
 function profilVide(prenom, avatar){
   return { profil:{ prenom: prenom || '', avatar: avatar || '🧒' },
     niveaux:{},       // id -> { sessions, bonnes, meilleur, pieces }
@@ -933,7 +1027,8 @@ function motHTML(m, opts = {}){
   if(m.ponct) h += `<span class="g p">${esc(m.ponct)}</span>`;
   return `<span class="mot">${h}</span>`;
 }
-const carteHTML = (c, opts) => c.mots.map(m => motHTML(m, opts)).join('<span class="esp"> </span>');
+const calculHTML = c => `<span class="calc">${c.a} <span class="op">${c.signe}</span> ${c.b}</span>`;
+const carteHTML = (c, opts) => c.type === 'calcul' ? calculHTML(c) : c.mots.map(m => motHTML(m, opts)).join('<span class="esp"> </span>');
 const estEtirable = c => (c.type === 'syllabe' || c.type === 'mot') && c.graphemes[0].k === 'c'
   && CONTINUES.includes(c.graphemes[0].t.toLowerCase());
 
@@ -1001,6 +1096,30 @@ function sceneSVG(id){
       : `<path d="M90 30 L214 150" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/><path d="M96 46 L112 30" stroke="#a07a14" stroke-width="8" stroke-linecap="round"/>
          <path d="M150 38 L196 54 V96 Q196 136 150 156 Q104 136 104 96 V54Z" fill="#1d4ed8" stroke="#d4a636" stroke-width="6"/>
          <path d="M150 52 V146 M114 90 H186" stroke="#d4a636" stroke-width="9"/>`;
+  } else if(ep === 'm'){
+    const violet = id === 'm3' || id === 'm4';
+    fond = `<defs><linearGradient id="cielM${violet ? 'v' : ''}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${violet ? '#4c1d95' : '#115e59'}"/><stop offset="1" stop-color="${violet ? '#c4b5fd' : '#99f6e4'}"/></linearGradient></defs>
+      <rect width="300" height="180" fill="url(#cielM${violet ? 'v' : ''})"/>
+      ${[[28,22],[70,40],[250,24],[278,58],[140,14]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#fde68a"/>`).join('')}
+      <rect y="150" width="300" height="30" fill="${violet ? '#6d28d9' : '#0f766e'}"/>`;
+    const perles = ['#d62020','#1d4ed8','#f59e0b','#16a34a','#e879f9'];
+    objet = {
+      m1: `<rect x="60" y="34" width="180" height="114" rx="8" fill="none" stroke="#8a5a2b" stroke-width="10"/>
+        ${[0,1,2,3,4].map(i => `<path d="M66 ${56+i*20} H234" stroke="#c9a66b" stroke-width="3"/>
+          ${[0,1,2,3,4].map(k => `<circle cx="${82+k*18+(i%2)*60}" cy="${56+i*20}" r="8" fill="${perles[i]}"/>`).join('')}`).join('')}`,
+      m2: `<path d="M150 40 V140" stroke="#a07a14" stroke-width="8"/><path d="M120 146 H180" stroke="#a07a14" stroke-width="10" stroke-linecap="round"/>
+        <path d="M70 58 L230 46" stroke="#d4a636" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="50" r="8" fill="#d4a636"/>
+        <path d="M70 58 L52 100 H96Z M230 46 L212 88 H256Z" fill="none" stroke="#d4a636" stroke-width="3"/>
+        <path d="M48 100 Q74 118 100 100Z" fill="#d4a636"/><path d="M208 88 Q234 106 260 88Z" fill="#d4a636"/>
+        ${[[64,94],[80,94],[72,86],[226,82],[242,82]].map(([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#fde68a" stroke="#a07a14"/>`).join('')}`,
+      m3: [[0,5],[1,4],[2,3],[3,2],[4,1]].map(([r, n]) => [...Array(n).keys()].map(k =>
+          `<rect x="${150 - n*20 + k*40 + 2}" y="${118 - r*22}" width="36" height="20" rx="3" fill="#e9d5a0" stroke="#a07a14"/>
+           <text x="${150 - n*20 + k*40 + 20}" y="${133 - r*22}" text-anchor="middle" font-size="13" font-weight="700" fill="#5b3a1e" font-family="sans-serif">${r*5 + k + 1}</text>`).join('')).join(''),
+      m4: `<rect x="86" y="86" width="128" height="62" rx="6" fill="#8a5a2b" stroke="#5b3a1e" stroke-width="4"/>
+        <path d="M86 86 Q150 40 214 86Z" fill="#a0692f" stroke="#5b3a1e" stroke-width="4"/><rect x="142" y="92" width="16" height="20" rx="3" fill="#d4a636"/>
+        ${[[100,84],[118,76],[136,72],[154,72],[172,76],[190,82],[126,64],[146,60],[166,64]].map(([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="10" ry="5" fill="#fde047" stroke="#a07a14"/>`).join('')}
+        <path d="M222 60 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z" fill="#fff7c2"/>`
+    }[id];
   } else {
     fond = `<defs><linearGradient id="cielN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22306a"/><stop offset="1" stop-color="#e9a86b"/></linearGradient></defs>
       <rect width="300" height="180" fill="url(#cielN)"/>
@@ -1052,7 +1171,9 @@ function emblemeSVG(ep){
     egypte:`<path d="M10 50 L35 8 L60 50Z" fill="#d9a441"/><path d="M35 8 L60 50 L44 50Z" fill="#a8762b"/>`,
     rome:`<path d="M10 14 L35 2 L60 14Z" fill="#b5523b"/><rect x="12" y="14" width="46" height="5" fill="#8a3b28"/>${[0,1,2,3].map(i=>`<rect x="${15+i*11}" y="19" width="7" height="27" fill="#b5523b"/>`).join('')}<rect x="8" y="46" width="54" height="6" fill="#8a3b28"/>`,
     chevaliers:`<rect x="16" y="18" width="38" height="34" fill="#8f8a85"/>${[0,1,2,3].map(i=>`<rect x="${16+i*10}" y="10" width="7" height="9" fill="#8f8a85"/>`).join('')}<path d="M30 52 v-12 a5 5 0 0 1 10 0 v12z" fill="#5b3a1e"/>`,
-    napoleon:`<path d="M4 40 Q35 0 66 40 Q35 30 4 40Z" fill="#111827" stroke="#d4a636" stroke-width="2"/><circle cx="35" cy="22" r="6" fill="#d62020" stroke="#fff" stroke-width="2"/>`
+    napoleon:`<path d="M4 40 Q35 0 66 40 Q35 30 4 40Z" fill="#111827" stroke="#d4a636" stroke-width="2"/><circle cx="35" cy="22" r="6" fill="#d62020" stroke="#fff" stroke-width="2"/>`,
+    nombres10:`${[0,1,2,3,4].map(i => `<circle cx="${11+i*12}" cy="20" r="5" fill="#93c5fd"/><circle cx="${11+i*12}" cy="34" r="5" fill="#fdba74"/>`).join('')}`,
+    nombres20:`${[0,1].map(f => [0,1,2,3,4].map(i => `<circle cx="${8+i*12}" cy="${12+f*24}" r="4.5" fill="#93c5fd"/><circle cx="${8+i*12}" cy="${22+f*24}" r="4.5" fill="#fdba74"/>`).join('')).join('')}`
   }[ep];
   return `<svg viewBox="0 0 70 54" aria-hidden="true">${e}</svg>`;
 }
@@ -1079,11 +1200,17 @@ function confettis(){
 /* --- Écran d'accueil : frise des époques (tous les niveaux sont ouverts) --- */
 function ecranAccueil(){
   ecranActuel = 'accueil'; $$('.main-demo').forEach(e => e.remove()); stopSons(); G = null;
-  const prochain = NIVEAUX.find(n => !niveauValide(n));
+  const monde = BASE.reglages.monde === 'maths' ? 'maths' : 'lecture';
+  const eps = monde === 'maths' ? EPOQUES_MATHS : EPOQUES;
+  const prochain = NIVEAUX.find(n => n.domaine === monde && !niveauValide(n));
   app.innerHTML = `<div class="ecran accueil">
     <header class="haut-accueil">
       <button class="pilule" data-act="profils" aria-label="Changer d'explorateur">
         <span class="av">${esc(S.profil.avatar)}</span><span class="pnom">${esc(nomProfil(S))}</span></button>
+      <div class="mondes" role="tablist">
+        <button class="monde${monde === 'lecture' ? ' actif' : ''}" data-monde="lecture" aria-label="Lire">📜<span>Lire</span></button>
+        <button class="monde${monde === 'maths' ? ' actif' : ''}" data-monde="maths" aria-label="Compter">🔢<span>Compter</span></button>
+      </div>
       <div class="titre">${cartoucheSVG()}</div>
       <div class="haut-droite">
         <button class="btn btn-etoiles" data-act="etoiles" aria-label="Les étoiles">⭐<span class="compte">${nbEtoiles(S)}</span></button>
@@ -1091,7 +1218,7 @@ function ecranAccueil(){
           <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" stroke-dasharray="220" stroke-dashoffset="220"/></svg></div>
       </div>
     </header>
-    <div class="frise">${EPOQUES.map((ep, ie) => `
+    <div class="frise ${monde}">${eps.map((ep, ie) => `
       <section class="epoque ${ep.theme}">
         <div class="ruban">${emblemeSVG(ep.id)}<span>${esc(ep.nom)}</span></div>
         ${ep.niveaux.map((n, k) => {
@@ -1101,7 +1228,7 @@ function ecranAccueil(){
             <span class="chip texte-lecture">${carteHTML(n.exempleCarte, { arcs:false })}</span>
             <span class="etoiles">${etoilesHTML(n)}</span></button>`;
         }).join('')}
-        ${ie < EPOQUES.length - 1 ? '<span class="fleche">➜</span>' : ''}
+        ${ie < eps.length - 1 ? '<span class="fleche">➜</span>' : ''}
       </section>`).join('')}
     </div></div>`;
   initCadenas($('#cadenas'));
@@ -1159,7 +1286,7 @@ function ecranEtoiles(id){
             <span class="chiffre">🃏 <b>${nbMaitrisees(p)}</b><small>cartes maîtrisées</small></span>
             <span class="chiffre">⏱ <b>${fmtDuree(p.temps.total)}</b><small>dont ${fmtDuree(aujourd)} aujourd'hui</small></span>
           </div></div></div>
-        <div class="et-niveaux">${EPOQUES.map(ep => `<div class="et-epoque ${ep.theme}"><div class="ruban">${emblemeSVG(ep.id)}<span>${esc(ep.nom)}</span></div>
+        <div class="et-niveaux">${TOUTES_EPOQUES.map(ep => `<div class="et-epoque ${ep.theme}"><div class="ruban">${emblemeSVG(ep.id)}<span>${esc(ep.nom)}</span></div>
           ${ep.niveaux.map((n, k) => { const st = p.niveaux[n.id] || {};
             return `<div class="et-niv"><span class="num">${k + 1}</span>${tresorHTML(n, st.pieces || 0)}
               <span class="etoiles">${etoilesHTML(n, st.bonnes || 0)}</span>
@@ -1196,7 +1323,11 @@ const MODES = {
   construire: { nom:'CONSTRUIRE', icone:'🧩', etapes:['👂','🧩','✅'],
     consigne: n => `Construire. Écoute bien, puis glisse ${n.id === 'n2' ? 'les mots' : n.parSyllabe ? 'les syllabes' : 'les lettres'} dans les cases, dans le bon ordre.` },
   ecrire: { nom:'ÉCRIRE', icone:'✍️', etapes:['👂','✍️','✅'],
-    consigne: () => "Écrire. Écoute bien, puis écris avec ton doigt en suivant les pointillés. Ensuite, un adulte vérifie." }
+    consigne: () => "Écrire. Écoute bien, puis écris avec ton doigt en suivant les pointillés. Ensuite, un adulte vérifie." },
+  choisir: { nom:'CHOISIR', icone:'👆', etapes:['🔢','🤔','👆'],
+    consigne: n => `Choisir. Calcule ${n.op === '+' ? 'l’addition' : 'la soustraction'}, puis touche la bonne réponse. Tu peux compter les jetons pour t’aider.` },
+  taper: { nom:'TAPER', icone:'⌨️', etapes:['🔢','🤔','⌨️'],
+    consigne: () => "Taper. Calcule, puis tape le résultat avec les chiffres, et appuie sur le bouton vert." }
 };
 function modeSVG(m){
   const txt = (x, y, fs, parts, extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="700" font-family="Futura,'Century Gothic',sans-serif" ${extra}>${parts}</text>`;
@@ -1215,7 +1346,16 @@ function modeSVG(m){
       ${txt(88, 92, 66, ma, 'fill-opacity=".15" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="5 4"')}
       <path d="M40 90 q10 -30 20 0" stroke="#2b2118" stroke-width="5" fill="none" stroke-linecap="round"/>
       <g transform="rotate(32 150 60)"><rect x="143" y="8" width="16" height="62" rx="3" fill="#f59e0b"/><rect x="143" y="8" width="16" height="10" fill="#f9a8d4"/>
-      <path d="M143 70 l8 18 l8 -18z" fill="#fcd9a0"/><path d="M148 81 l3 7 l3 -7z" fill="#2b2118"/></g>`
+      <path d="M143 70 l8 18 l8 -18z" fill="#fcd9a0"/><path d="M148 81 l3 7 l3 -7z" fill="#2b2118"/></g>`,
+    choisir: `<rect x="20" y="10" width="160" height="58" rx="14" fill="#fffaf0"/>
+      ${txt(100, 52, 36, '3 <tspan fill="#c2410c">+</tspan> 4 <tspan fill="#c2410c">=</tspan> <tspan fill="#b8a27a">?</tspan>', 'fill="#1f2937"')}
+      ${[[50, '6', '#fffaf0'], [100, '7', '#4ade80'], [150, '8', '#fffaf0']].map(([x, n, f]) => `<circle cx="${x}" cy="102" r="22" fill="${f}" stroke="#fff" stroke-width="3"/>${txt(x, 113, 28, n, 'fill="#1f2937"')}`).join('')}
+      <text x="108" y="138" font-size="30">👆</text>`,
+    taper: `<rect x="14" y="10" width="110" height="58" rx="14" fill="#fffaf0"/>
+      ${txt(69, 50, 30, '3<tspan fill="#c2410c">+</tspan>4<tspan fill="#c2410c">=</tspan><tspan fill="#16a34a">7</tspan>', 'fill="#1f2937"')}
+      ${[0,1,2].map(r => [0,1,2].map(k => `<rect x="${134 + k*20}" y="${12 + r*20}" width="16" height="16" rx="4" fill="#fffaf0"/>${txt(142 + k*20, 25 + r*20, 11, r*3 + k + 1, 'fill="#1f2937"')}`).join('')).join('')}
+      <rect x="134" y="72" width="56" height="16" rx="4" fill="#4ade80"/>${txt(162, 85, 12, '✓', 'fill="#fff"')}
+      <text x="150" y="134" font-size="30">👆</text><path d="M60 82 v30 m-10 -10 l10 10 l10 -10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`
   }[m];
   return `<svg class="illu" viewBox="0 0 200 140" aria-hidden="true">${d}</svg>`;
 }
@@ -1232,7 +1372,7 @@ function ecranModes(niv){
         <div class="etoiles">${etoilesHTML(niv)}</div></div></div>
       <span style="width:76px"></span>
     </div>
-    <div class="cartes-modes">${Object.keys(MODES).map(m => `
+    <div class="cartes-modes">${niv.modes.map(m => `
       <button class="carte-mode mode-${m}" data-mode="${m}" aria-label="${MODES[m].nom}">
         <span class="nom">${MODES[m].icone} ${MODES[m].nom}</span>${modeSVG(m)}
         <span class="etapes">${etapesHTML(m)}</span></button>`).join('')}
@@ -1292,6 +1432,10 @@ function lancerDemo(){
              { getBoundingClientRect: () => ({ left: box.left + box.width * .8, top: box.top + box.height * .55, width: 0, height: 0 }) });
   } else if(G.mode === 'lire'){
     demoMain($('[data-act="ecouter"]'), $('#carte'));
+  } else if(G.mode === 'choisir'){
+    demoMain($('#jetons') || $('#carte'), $('.reponses'));
+  } else if(G.mode === 'taper'){
+    demoMain($('.clavier .btn'), $('#trou'));
   }
 }
 function pastillesHTML(res, cur){
@@ -1305,7 +1449,7 @@ function majPastilles(){ const p = $('#pastilles'); if(p) p.innerHTML = pastille
 function rendreCarte(){
   majPastilles();
   const c = carteCourante();
-  ({ lire: rendreLire, construire: rendreConstruire, ecrire: rendreEcrire })[G.mode](c);
+  ({ lire: rendreLire, construire: rendreConstruire, ecrire: rendreEcrire, choisir: rendreChoisir, taper: rendreTaper })[G.mode](c);
 }
 /** Feedback positif commun : bruitage, confettis, mascotte, pièce du trésor. */
 function feter(){
@@ -1583,10 +1727,108 @@ function initDessin(){
   cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
 }
 
+/* --- 7d. MATHS : CHOISIR (4 réponses) et TAPER (pavé numérique) --- */
+/** Jetons dans des cadres de 10 : bleus = 1er nombre, orange = ajoutés, barrés = enlevés. */
+function jetonsHTML(c){
+  if(!S.reglages.jetons) return '';
+  const total = c.op === '+' ? c.r : c.a, cadres = Math.ceil(total / 10), cases = [];
+  for(let i = 0; i < cadres * 10; i++){
+    let cls = '';
+    if(c.op === '+') cls = i < c.a ? 'j1' : i < c.r ? 'j2' : '';
+    else cls = i < c.r ? 'j1' : i < c.a ? 'j1 barre' : '';
+    cases.push(`<span class="case-j">${cls ? `<i class="${cls}"></i>` : ''}</span>`);
+  }
+  return [...Array(cadres).keys()].map(f => `<div class="cadre10">${cases.slice(f * 10, f * 10 + 10).join('')}</div>`).join('');
+}
+function operationHTML(c){
+  return `<div class="operation">${c.a} <span class="op">${c.signe}</span> ${c.b} <span class="op">=</span> <span class="trou" id="trou">?</span></div>`;
+}
+function outilsCalcul(){
+  return `<div class="cote">
+    <button class="btn gros audio" data-act="ecouter" aria-label="Écouter">🔊</button>
+    <button class="btn" data-act="jetons" id="btnJetons" aria-label="Jetons">${S.reglages.jetons ? '🔵' : '⚪'}</button></div>`;
+}
+/** 4 réponses proches, rangées dans l'ordre (comme sur une ligne numérique). */
+function propositions(c){
+  const vus = new Set([c.r]);
+  const proches = [c.r + 1, c.r - 1, c.r + 2, c.r - 2, c.op === '+' ? Math.abs(c.a - c.b) : c.a + c.b, c.r + 3, c.r - 3];
+  melanger(proches.slice(0, 5)).concat(proches.slice(5)).forEach(x => { if(vus.size < 4 && x >= 0 && x <= 20) vus.add(x); });
+  for(let k = 4; vus.size < 4; k++) vus.add(c.r + k);
+  return [...vus].sort((x, y) => x - y);
+}
+function rendreChoisir(c){
+  $('#zone').innerHTML = `<div class="calcul choisir">
+      <div class="calc-haut">${outilsCalcul()}
+        <div class="carte grande calc-carte" id="carte">${operationHTML(c)}<div class="jetons" id="jetons">${jetonsHTML(c)}</div></div>
+        <div class="cote"></div></div>
+      <div class="reponses">${propositions(c).map(n => `<button class="btn reponse" data-act="repondre" data-val="${n}">${n}</button>`).join('')}</div>
+      <div class="suite" id="suite"></div>
+    </div>`;
+  plusTard(() => jouerCarte(c), 350);
+}
+function rendreTaper(c){
+  G.saisie = '';
+  $('#zone').innerHTML = `<div class="calcul taper">
+      ${outilsCalcul()}
+      <div class="carte grande calc-carte" id="carte">${operationHTML(c)}<div class="jetons" id="jetons">${jetonsHTML(c)}</div></div>
+      <div class="clavier">${[1,2,3,4,5,6,7,8,9].map(n => `<button class="btn" data-act="chiffre" data-val="${n}">${n}</button>`).join('')}
+        <button class="btn" data-act="effacerChiffre" aria-label="Effacer">⌫</button>
+        <button class="btn" data-act="chiffre" data-val="0">0</button>
+        <button class="btn oui" data-act="validerNombre" aria-label="Valider">✓</button></div>
+      <div class="suite" id="suite"></div>
+    </div>`;
+  plusTard(() => jouerCarte(c), 350);
+}
+function majSaisie(){ const t = $('#trou'); if(t){ t.textContent = G.saisie || '?'; t.classList.toggle('saisi', !!G.saisie); } }
+function saisirChiffre(ch){
+  if(!G || G.verrou || G.mode !== 'taper') return;
+  if(ch === 'efface') G.saisie = G.saisie.slice(0, -1);
+  else if(G.saisie.length < 2) G.saisie = (G.saisie === '0' ? '' : G.saisie) + ch;
+  Sfx.pose(); majSaisie();
+}
+/** Vérifie une réponse. Jamais punitif : une erreur fait réentendre le calcul ; au 2e essai raté, on montre la solution. */
+function reponseCalcul(val, bouton){
+  if(!G || G.verrou) return;
+  const c = carteCourante(), trou = $('#trou');
+  if(val === c.r){
+    G.verrou = true;
+    trou.textContent = c.r; trou.classList.add('juste');
+    if(bouton) bouton.classList.add('juste');
+    noterCarte(G.erreurs === 0 ? 'ok' : 'presque');
+    if(G.erreurs === 0) feter(); else { Sfx.succes(); confettis(); }
+    $('#carte').classList.add('brille');
+    plusTard(() => Voix.parler(c.solution, 0.95), 300);
+    plusTard(carteSuivante, 2300);
+    return;
+  }
+  G.erreurs++; Sfx.doux();
+  if(bouton){ bouton.classList.add('oups', 'eteint'); bouton.disabled = true; }
+  trou.classList.remove('oups'); void trou.offsetWidth; trou.classList.add('oups');
+  if(G.mode === 'taper'){ G.saisie = ''; majSaisie(); }
+  if(G.erreurs >= 2) solutionCalcul(); else jouerCarte(c);
+}
+function solutionCalcul(){
+  const c = carteCourante(), trou = $('#trou');
+  G.verrou = true;
+  trou.textContent = c.r; trou.classList.add('solution');
+  $$('.reponse').forEach(b => { if(+b.dataset.val === c.r) b.classList.add('juste'); });
+  noterCarte('vu');
+  Voix.parler(c.solution, 0.9);
+  $('#suite').innerHTML = `<button class="btn gros audio" data-act="direSolution" aria-label="Écouter">🔊</button>
+    <button class="btn gros suivant" data-act="suivant" aria-label="Suivant">➡️</button>`;
+}
+/* Clavier physique (tablette avec clavier, ordinateur) pour le mode TAPER */
+document.addEventListener('keydown', e => {
+  if(ecranActuel !== 'jeu' || !G || G.mode !== 'taper' || $('.consigne') || $('.voile')) return;
+  if(/^[0-9]$/.test(e.key)) saisirChiffre(e.key);
+  else if(e.key === 'Backspace') saisirChiffre('efface');
+  else if(e.key === 'Enter' && G.saisie) reponseCalcul(parseInt(G.saisie, 10), null);
+});
+
 /* --- Fin de session --- */
 function ecranFin(nb, vientDeValider){
   ecranActuel = 'fin'; $$('.main-demo').forEach(e => e.remove());
-  const suivant = NIVEAUX[G.niv.index + 1];
+  const suivant = (NIVEAUX[G.niv.index + 1] || {}).domaine === G.niv.domaine ? NIVEAUX[G.niv.index + 1] : null;
   app.innerHTML = `<div class="ecran ${G.niv.epoque.theme}">
     <div class="barre"><button class="btn" data-act="accueil" aria-label="Accueil">🏠</button>${mascotteSVG()}</div>
     <div class="fin-corps">
@@ -1661,7 +1903,7 @@ function parentSons(){
   return `<p class="note">Enregistrez votre voix pour chaque carte : elle remplacera la synthèse vocale (qui prononce mal les syllabes isolées).
       Touchez ⏺ puis prononcez la syllabe ; touchez ⏹ pour terminer (arrêt automatique après 5 s).
       ${dispo ? '' : '<br><b style="color:#b91c1c">⚠️ Enregistrement indisponible sur cet appareil/navigateur (micro, MediaRecorder ou IndexedDB manquant). Sur iPad : Safari récent, page ouverte en https ou en fichier local.</b>'}</p>
-    <div class="niveaux-choix">${NIVEAUX.map(x => `<button class="choix${x.id === niveauSons ? ' actif' : ''}" data-pniveau="${x.id}">${esc(x.nom.split(' — ')[0])}</button>`).join('')}</div>
+    <div class="niveaux-choix">${NIVEAUX.filter(x => x.domaine === 'lecture').map(x => `<button class="choix${x.id === niveauSons ? ' actif' : ''}" data-pniveau="${x.id}">${esc(x.nom.split(' — ')[0])}</button>`).join('')}</div>
     ${n.items.filter(c => !vus.has(c.cle) && vus.add(c.cle)).map(c => `<div class="ligne-son" data-cle="${esc(c.cle)}">
       <span class="puce">${carteHTML(c, { arcs:false })}</span>
       <button class="btn audio" data-pjouer="${esc(c.id)}" aria-label="Écouter">▶️</button>
@@ -1752,16 +1994,25 @@ const ACTIONS = {
     if(!G.demarre){ G.demarre = true; rendreCarte(); plusTard(lancerDemo, G.mode === 'lire' ? 600 : 1300); }
   },
   aide: () => afficherConsigne(),
+  repondre: el => reponseCalcul(parseInt(el.dataset.val, 10), el),
+  chiffre: el => saisirChiffre(el.dataset.val),
+  effacerChiffre: () => saisirChiffre('efface'),
+  validerNombre: () => { if(G && G.saisie) reponseCalcul(parseInt(G.saisie, 10), null); },
+  direSolution: () => G && Voix.parler(carteCourante().solution, 0.9),
+  jetons: () => { S.reglages.jetons = !S.reglages.jetons; sauver();
+    const j = $('#jetons'); if(j) j.innerHTML = jetonsHTML(carteCourante());
+    const b = $('#btnJetons'); if(b) b.textContent = S.reglages.jetons ? '🔵' : '⚪'; },
   reinitialiser: async () => {
     if(!await confirmer(`Effacer la progression, les scores et le temps de jeu de ${nomProfil(S)} ?`)) return;
     BASE.profils[BASE.actif] = profilVide(S.profil.prenom, S.profil.avatar); activer(BASE.actif); sauver(); ouvrirParent('stats');
   }
 };
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-act],[data-niv],[data-mode],[data-ponglet],[data-pniveau],[data-pjouer],[data-penreg],[data-psuppr],[data-preg],[data-pavatar],[data-profil],[data-nvavatar],[data-etprofil],[data-psupprprofil]');
+  const el = e.target.closest('[data-monde],[data-act],[data-niv],[data-mode],[data-ponglet],[data-pniveau],[data-pjouer],[data-penreg],[data-psuppr],[data-preg],[data-pavatar],[data-profil],[data-nvavatar],[data-etprofil],[data-psupprprofil]');
   if(!el) return;
   const d = el.dataset;
   if(d.act && ACTIONS[d.act]) return ACTIONS[d.act](el);
+  if(d.monde){ BASE.reglages.monde = d.monde; sauver(); Voix.parler(d.monde === 'maths' ? 'Compter !' : 'Lire !', 0.95); return ecranAccueil(); }
   if(d.profil){ activer(d.profil); sauver(); Voix.parler(`Bonjour ${nomProfil(S)} !`, 0.95); return ecranAccueil(); }
   if(d.nvavatar){ nvAvatar = d.nvavatar; $$('[data-nvavatar]').forEach(b => b.classList.toggle('actif', b === el)); return; }
   if(d.etprofil) return ecranEtoiles(d.etprofil);

@@ -181,6 +181,71 @@ const ok = (cond, msg) => { console.log((cond ? '  ✔ ' : '  ✘ ') + msg); if(
   ok(reprise, 'une sauvegarde illisible ne bloque pas l’appli (profil neuf)');
   await page.evaluate(() => ecranAccueil());
 
+  console.log('9 bis. Maths');
+  await page.evaluate(() => ecranAccueil());
+  await page.tap('[data-monde="maths"]');
+  await page.waitForSelector('.frise.maths');
+  ok(await page.locator('.frise.maths .medaille').count() === 4, '4 niveaux de maths sur la frise Compter');
+  await page.screenshot({ path: OUT + '/13-accueil-maths.png' });
+  const calc = await page.evaluate(() => {
+    const t = id => niveauParId(id).items;
+    return {
+      m1: t('m1').every(c => c.op === '+' && c.r <= 10 && c.a >= 1 && c.b >= 1),
+      m2: t('m2').every(c => c.op === '-' && c.a <= 10 && c.r >= 1),
+      m3: t('m3').every(c => c.op === '+' && c.r >= 11 && c.r <= 20),
+      m4: t('m4').every(c => c.op === '-' && c.a >= 11 && c.a <= 20 && c.r >= 1),
+      n: ['m1','m2','m3','m4'].map(id => t(id).length)
+    };
+  });
+  ok(calc.m1 && calc.m2 && calc.m3 && calc.m4, 'calculs dans les bornes (+/− jusqu’à 10, puis jusqu’à 20) : ' + calc.n.join('/'));
+  await page.tap('[data-niv="m1"]');
+  await page.waitForSelector('.carte-mode');
+  ok(await page.locator('.carte-mode').count() === 2 && await page.locator('.carte-mode.mode-choisir').count() === 1, '2 modes de maths (CHOISIR, TAPER)');
+  await page.screenshot({ path: OUT + '/14-modes-maths.png' });
+  await lancer('m1', 'choisir', 'm1:3+4');
+  await page.waitForSelector('.reponse');
+  ok(await page.locator('.reponse').count() === 4 && await page.locator('.reponse[data-val="7"]').count() === 1, '4 réponses dont la bonne');
+  ok(await page.locator('.case-j i.j1').count() === 3 && await page.locator('.case-j i.j2').count() === 4, 'jetons : 3 bleus + 4 orange');
+  await page.screenshot({ path: OUT + '/15-choisir.png' });
+  const faux = await page.locator('.reponse:not([data-val="7"])').first();
+  await faux.tap(); await page.waitForTimeout(200);
+  ok(await page.locator('.reponse.eteint').count() === 1 && await page.evaluate(() => G.i) === 0, 'mauvaise réponse : bouton éteint, on reste sur le calcul');
+  await page.tap('.reponse[data-val="7"]');
+  await page.waitForTimeout(300);
+  ok(await page.locator('#trou.juste').count() === 1 && await page.evaluate(() => G.res[0]) === 'presque', 'bonne réponse au 2e essai notée « presque »');
+  await page.waitForFunction(() => G.i === 1, null, { timeout: 4000 });
+  ok(true, 'passage automatique au calcul suivant');
+  await lancer('m4', 'taper', 'm4:15-7');
+  await page.waitForSelector('.clavier');
+  ok(await page.locator('.cadre10').count() === 2 && await page.locator('.case-j i.barre').count() === 7, 'soustraction jusqu’à 20 : 2 cadres, 7 jetons barrés');
+  await page.tap('[data-act="chiffre"][data-val="8"]');
+  ok(await page.textContent('#trou') === '8', 'pavé numérique : le chiffre s’affiche');
+  await page.screenshot({ path: OUT + '/16-taper.png' });
+  await page.tap('[data-act="validerNombre"]');
+  await page.waitForTimeout(300);
+  ok(await page.locator('#trou.juste').count() === 1, 'résultat tapé validé (15 − 7 = 8)');
+  await page.waitForFunction(() => G.i === 1, null, { timeout: 4000 });
+  await page.evaluate(() => { G.file[G.i] = 'm4:12-5'; rendreCarte(); });
+  await page.keyboard.press('3'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+  await page.keyboard.press('4'); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+  ok(await page.locator('#trou.solution').count() === 1 && await page.locator('[data-act="suivant"]').count() === 1, 'après 2 erreurs : solution montrée et bouton suivant');
+  await page.screenshot({ path: OUT + '/17-solution.png' });
+  // Session complète → fin, avec étoiles
+  await page.evaluate(() => { demarrerSession(niveauParId('m2'), 'choisir'); ACTIONS.commencer(); });
+  for(let k = 0; k < 10; k++){
+    await page.waitForSelector('.reponse');
+    const r = await page.evaluate(() => carteCourante().r);
+    await page.tap(`.reponse[data-val="${r}"]`);
+    if(k < 9) await page.waitForFunction(i => G && G.i === i, k + 1, { timeout: 5000 });
+  }
+  await page.waitForFunction(() => ecranActuel !== 'jeu', null, { timeout: 6000 }); await page.waitForTimeout(400);
+  ok(await page.evaluate(() => S.historique.some(h => h.niv === 'm2')), 'session de maths terminée et enregistrée');
+  await page.screenshot({ path: OUT + '/18-fin-maths.png' });
+  await page.evaluate(() => ecranEtoiles());
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: OUT + '/19-etoiles.png' });
+  await page.evaluate(() => { BASE.reglages.monde = 'lecture'; sauver(); ecranAccueil(); });
+
   console.log('10. Mode parent (appui long 3 s) + IndexedDB');
   const cad = await centre(page.locator('#cadenas'));
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cad.x, y: cad.y, id: 2 }] });

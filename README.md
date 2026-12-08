@@ -17,6 +17,17 @@ Ouvrir `index.html` dans Safari / Chrome (sur iPad : l'ajouter à l'écran d'acc
 - **Données** : tout est stocké en local sur l'appareil (localStorage pour la progression, IndexedDB pour les voix enregistrées). Rien n'est envoyé sur Internet.
 - **Contenu** : aucune voyelle accentuée (é, è, à…) dans les cartes.
 
+## Maths (bouton 🔢 Compter sur l’accueil)
+4 niveaux, calculs générés automatiquement (résultats toujours ≥ 1) :
+1. additions jusqu’à 10 · 2. soustractions jusqu’à 10 · 3. additions de 11 à 20 · 4. soustractions jusqu’à 20.
+
+Deux modes, corrigés automatiquement (jamais punitif : 2e essai = « presque », après 2 erreurs la solution est montrée) :
+- **CHOISIR** : toucher la bonne réponse parmi 4 nombres proches ;
+- **TAPER** : taper le résultat sur un pavé numérique (ou au clavier).
+
+Des jetons dans des cadres de 10 aident à compter (bleus + orange pour ajouter, barrés pour enlever) ; le bouton 🔵 les masque.
+Les bornes se règlent dans `EPOQUES_MATHS` (`op`, `max`, `min`).
+
 ## Modifier le contenu
 Tout est dans l'objet `EPOQUES` en haut du script :
 `"ma"` syllabe · `"ma-mi(e)"` mot (tirets = syllabes, parenthèses = lettre muette) ·
