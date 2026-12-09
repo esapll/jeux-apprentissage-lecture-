@@ -474,22 +474,15 @@ table.niv td,table.niv th{padding:8px;border-bottom:1px solid #e7dcc6;text-align
 .calcul{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:0 20px 16px;min-height:0;position:relative;}
 .calcul.taper{flex-direction:row;justify-content:center;gap:28px;}
 .calc-haut{display:flex;align-items:center;gap:24px;}
-.calcul .carte.grande.calc-carte{flex-direction:column;gap:3vh;height:min(52vh,460px);}
-.calcul.taper .carte.grande.calc-carte{width:min(44vw,600px);height:min(68vh,560px);}
+.calcul .carte.grande.calc-carte{flex-direction:column;gap:3vh;height:min(46vh,420px);}
+.calcul .operation{font-size:min(18vh,150px);}
+.calcul.taper .carte.grande.calc-carte{width:min(48vw,640px);height:min(50vh,420px);}
 .operation{font-family:var(--police-lecture);font-weight:800;font-size:min(14vh,118px);line-height:1;color:#1f2937;white-space:nowrap;}
 .calcul.taper .operation{font-size:min(11vh,6.4vw);}
 .operation .op{color:#c2410c;}
 .trou{display:inline-block;min-width:1.3em;text-align:center;border-bottom:.07em dashed #b8a27a;color:#b8a27a;}
 .trou.saisi{color:#1f2937;} .trou.juste{color:#16a34a;border-color:#16a34a;} .trou.solution{color:#d97706;border-color:#d97706;}
 .trou.oups{animation:oups .6s;}
-.jetons{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
-.cadre10{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;background:#efe3c8;border-radius:12px;border:3px solid #b8a27a;}
-.case-j{width:min(5vh,42px);height:min(5vh,42px);border-radius:7px;background:#fffaf0;display:flex;align-items:center;justify-content:center;}
-.case-j i{width:80%;height:80%;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;}
-.case-j i.j1{background:radial-gradient(circle at 35% 30%,#93c5fd,#1d4ed8);}
-.case-j i.j2{background:radial-gradient(circle at 35% 30%,#fdba74,#ea580c);}
-.case-j i.barre{opacity:.55;filter:grayscale(.6);}
-.case-j i.barre::after{content:"";position:absolute;left:-10%;right:-10%;top:45%;height:18%;background:#dc2626;transform:rotate(-40deg);border-radius:3px;}
 .reponses{display:flex;gap:26px;}
 .btn.reponse{min-width:150px;min-height:120px;font-size:66px;font-weight:800;font-family:var(--police-lecture);color:#1f2937;}
 .btn.reponse.juste{background:linear-gradient(#4ade80,#16a34a);border-color:#15803d;color:#fff;}
@@ -507,6 +500,9 @@ table.niv td,table.niv th{padding:8px;border-bottom:1px solid #e7dcc6;text-align
   .clavier{grid-template-columns:repeat(3,84px);} .clavier .btn{min-width:84px;min-height:76px;}
   .btn.reponse{min-width:124px;}
 }
+.liste-voix{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto;width:100%;max-width:640px;}
+.ligne-voix{display:flex;gap:6px;} .ligne-voix .choix:first-child{flex:1;text-align:left;} .ligne-voix small{opacity:.6;}
+.aide-voix{display:block;margin-top:8px;line-height:1.5;background:#fff7e0;border-radius:10px;padding:10px 12px;}
 </style>
 </head>
 <body>
@@ -706,7 +702,7 @@ const carteParId = id => { const n = niveauParId(id.split(':')[0]); return n && 
    S désigne toujours le profil actif ; S.reglages renvoie les réglages communs. */
 const CLE_STOCKAGE = 'champollion.v2', CLE_V1 = 'champollion.v1';
 let stockageOK = true, BASE = null, S = null;
-function reglagesDefaut(){ return { police:'imprimerie', majuscules:false, arcs:true, debit:0.8, voix:'', modele:true, effets:true, jetons:true, monde:'lecture' }; }
+function reglagesDefaut(){ return { police:'imprimerie', majuscules:false, arcs:true, debit:0.8, voix:'', modele:true, effets:true, monde:'lecture' }; }
 function profilVide(prenom, avatar){
   return { profil:{ prenom: prenom || '', avatar: avatar || '🧒' },
     niveaux:{},       // id -> { sessions, bonnes, meilleur, pieces }
@@ -821,12 +817,32 @@ const SonsDB = {
 /* --- 4b. Synthèse vocale --- */
 const Voix = {
   voix: null,
-  liste(){ try{ return speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)); }catch(e){ return []; } },
+  /** Voix françaises, de la plus naturelle à la plus « robot ». */
+  liste(){
+    let vs = [];
+    try{ vs = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)); }catch(e){}
+    return vs.sort((a, b) => this.note(b) - this.note(a));
+  },
+  /** Note de naturel d'une voix, d'après son nom (les navigateurs ne donnent pas d'autre indice). */
+  note(v){
+    const n = v.name;
+    let x = 0;
+    if(/premium/i.test(n)) x += 60;                                    // iPad / Mac : voix Premium
+    if(/enhanced|am[ée]lior/i.test(n)) x += 45;                       // iPad / Mac : voix Améliorée
+    if(/natural|neural|online/i.test(n)) x += 50;                      // Edge / Windows : voix « Natural »
+    if(/google/i.test(n)) x += 30;                                     // Chrome / Android
+    if(/am[ée]lie|thomas|audrey|aur[ée]lie|marie|denise|henri|vivienne|eloise|[ée]lo[ïi]se|remy|r[ée]my|julie|paul|hortense|claude|virginie|chantal|nicolas|daniel/i.test(n)) x += 10;
+    if(/compact|espeak|e-speak/i.test(n)) x -= 40;
+    if(/grandma|grandpa|grand-m[eè]re|grand-p[eè]re|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|ralph|kathy|rocko|shelley|flo|eddy|reed|sandy/i.test(n)) x -= 80;  // voix « gadget » d'Apple
+    if(/fr[-_]FR/i.test(v.lang)) x += 8;                               // français de France avant Canada, Belgique, Suisse
+    if(v.localService) x += 2;                                         // fonctionne sans internet
+    return x;
+  },
+  naturelle(v){ return this.note(v) >= 30; },
   choisir(){
     const vs = this.liste();
     const pref = S.reglages.voix && vs.find(v => v.voiceURI === S.reglages.voix);
-    this.voix = pref || vs.find(v => /fr[-_]FR/i.test(v.lang) && v.localService)
-      || vs.find(v => /fr[-_]FR/i.test(v.lang)) || vs[0] || null;
+    this.voix = pref || vs[0] || null;
   },
   parler(texte, debit){
     return new Promise(fini => {
@@ -836,7 +852,7 @@ const Voix = {
         const u = new SpeechSynthesisUtterance(texte);
         if(!this.voix || !/^fr/i.test(this.voix.lang)) this.choisir();   // voix chargées en retard (iPad)
         u.lang = 'fr-FR'; if(this.voix) u.voice = this.voix;
-        u.rate = debit || S.reglages.debit; u.pitch = 1.05;
+        u.rate = debit || S.reglages.debit; u.pitch = 1;
         let fait = false; const fin = () => { if(!fait){ fait = true; fini(); } };
         u.onend = fin; u.onerror = fin;
         setTimeout(fin, 1500 + texte.length * 200 / u.rate);   // filet de sécurité
@@ -1325,7 +1341,7 @@ const MODES = {
   ecrire: { nom:'ÉCRIRE', icone:'✍️', etapes:['👂','✍️','✅'],
     consigne: () => "Écrire. Écoute bien, puis écris avec ton doigt en suivant les pointillés. Ensuite, un adulte vérifie." },
   choisir: { nom:'CHOISIR', icone:'👆', etapes:['🔢','🤔','👆'],
-    consigne: n => `Choisir. Calcule ${n.op === '+' ? 'l’addition' : 'la soustraction'}, puis touche la bonne réponse. Tu peux compter les jetons pour t’aider.` },
+    consigne: n => `Choisir. Calcule ${n.op === '+' ? 'l’addition' : 'la soustraction'}, puis touche la bonne réponse. Tu peux compter dans ta tête ou sur tes doigts.` },
   taper: { nom:'TAPER', icone:'⌨️', etapes:['🔢','🤔','⌨️'],
     consigne: () => "Taper. Calcule, puis tape le résultat avec les chiffres, et appuie sur le bouton vert." }
 };
@@ -1433,7 +1449,7 @@ function lancerDemo(){
   } else if(G.mode === 'lire'){
     demoMain($('[data-act="ecouter"]'), $('#carte'));
   } else if(G.mode === 'choisir'){
-    demoMain($('#jetons') || $('#carte'), $('.reponses'));
+    demoMain($('#carte'), $('.reponses'));
   } else if(G.mode === 'taper'){
     demoMain($('.clavier .btn'), $('#trou'));
   }
@@ -1728,25 +1744,12 @@ function initDessin(){
 }
 
 /* --- 7d. MATHS : CHOISIR (4 réponses) et TAPER (pavé numérique) --- */
-/** Jetons dans des cadres de 10 : bleus = 1er nombre, orange = ajoutés, barrés = enlevés. */
-function jetonsHTML(c){
-  if(!S.reglages.jetons) return '';
-  const total = c.op === '+' ? c.r : c.a, cadres = Math.ceil(total / 10), cases = [];
-  for(let i = 0; i < cadres * 10; i++){
-    let cls = '';
-    if(c.op === '+') cls = i < c.a ? 'j1' : i < c.r ? 'j2' : '';
-    else cls = i < c.r ? 'j1' : i < c.a ? 'j1 barre' : '';
-    cases.push(`<span class="case-j">${cls ? `<i class="${cls}"></i>` : ''}</span>`);
-  }
-  return [...Array(cadres).keys()].map(f => `<div class="cadre10">${cases.slice(f * 10, f * 10 + 10).join('')}</div>`).join('');
-}
 function operationHTML(c){
   return `<div class="operation">${c.a} <span class="op">${c.signe}</span> ${c.b} <span class="op">=</span> <span class="trou" id="trou">?</span></div>`;
 }
 function outilsCalcul(){
   return `<div class="cote">
-    <button class="btn gros audio" data-act="ecouter" aria-label="Écouter">🔊</button>
-    <button class="btn" data-act="jetons" id="btnJetons" aria-label="Jetons">${S.reglages.jetons ? '🔵' : '⚪'}</button></div>`;
+    <button class="btn gros audio" data-act="ecouter" aria-label="Écouter">🔊</button></div>`;
 }
 /** 4 réponses proches, rangées dans l'ordre (comme sur une ligne numérique). */
 function propositions(c){
@@ -1759,7 +1762,7 @@ function propositions(c){
 function rendreChoisir(c){
   $('#zone').innerHTML = `<div class="calcul choisir">
       <div class="calc-haut">${outilsCalcul()}
-        <div class="carte grande calc-carte" id="carte">${operationHTML(c)}<div class="jetons" id="jetons">${jetonsHTML(c)}</div></div>
+        <div class="carte grande calc-carte" id="carte">${operationHTML(c)}</div>
         <div class="cote"></div></div>
       <div class="reponses">${propositions(c).map(n => `<button class="btn reponse" data-act="repondre" data-val="${n}">${n}</button>`).join('')}</div>
       <div class="suite" id="suite"></div>
@@ -1770,7 +1773,7 @@ function rendreTaper(c){
   G.saisie = '';
   $('#zone').innerHTML = `<div class="calcul taper">
       ${outilsCalcul()}
-      <div class="carte grande calc-carte" id="carte">${operationHTML(c)}<div class="jetons" id="jetons">${jetonsHTML(c)}</div></div>
+      <div class="carte grande calc-carte" id="carte">${operationHTML(c)}</div>
       <div class="clavier">${[1,2,3,4,5,6,7,8,9].map(n => `<button class="btn" data-act="chiffre" data-val="${n}">${n}</button>`).join('')}
         <button class="btn" data-act="effacerChiffre" aria-label="Effacer">⌫</button>
         <button class="btn" data-act="chiffre" data-val="0">0</button>
@@ -1934,10 +1937,20 @@ function parentReglages(){
     <h3>Voix</h3>
     <div class="reglage"><span>Débit de la voix : <b id="pDebitVal">${r.debit.toFixed(2)}</b></span>
       <input type="range" id="pDebit" min="0.5" max="1.1" step="0.05" value="${r.debit}"><button class="choix" data-act="testVoix">🔊 Tester</button></div>
-    <div class="reglage"><span>Voix française</span><select id="pVoix"><option value="">Automatique</option>
-      ${voix.map(v => `<option value="${esc(v.voiceURI)}"${v.voiceURI === r.voix ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>
-      ${voix.length ? `<span class="note">Utilisée : ${esc(Voix.voix ? Voix.voix.name : 'automatique')}</span>`
-        : '<span class="note" style="color:#b91c1c">⚠️ Aucune voix française installée : la tablette risque de lire avec un accent anglais (le « e » sonne comme « i »). Sur iPad : Réglages › Accessibilité › Contenu énoncé › Voix › Français, puis télécharger une voix (ex. Thomas ou Amélie). Ou enregistrez votre voix dans l’onglet Sons.</span>'}</div>
+    <div class="reglage"><span>Voix française</span>
+      <div class="liste-voix">
+        <div class="ligne-voix${!r.voix ? ' actif' : ''}"><button class="choix${!r.voix ? ' actif' : ''}" data-pvoix="">✨ Automatique (la plus naturelle)</button></div>
+        ${voix.map(v => `<div class="ligne-voix${v.voiceURI === r.voix ? ' actif' : ''}">
+          <button class="choix${v.voiceURI === r.voix ? ' actif' : ''}" data-pvoix="${esc(v.voiceURI)}">${Voix.naturelle(v) ? '⭐ ' : ''}${esc(v.name)} <small>${esc(v.lang)}</small></button>
+          <button class="choix" data-pecoutervoix="${esc(v.voiceURI)}" aria-label="Écouter">▶</button></div>`).join('')}
+      </div>
+      ${voix.length ? `<span class="note">Utilisée : <b>${esc(Voix.voix ? Voix.voix.name : 'automatique')}</b>. ⭐ = voix naturelle.</span>`
+        : '<span class="note" style="color:#b91c1c">⚠️ Aucune voix française installée : la tablette risque de lire avec un accent anglais (le « e » sonne comme « i »).</span>'}
+      <div class="note aide-voix"><b>Pour une voix moins « robot »</b>, installez une voix de meilleure qualité (gratuit, une fois pour toutes) :
+        <br>• <b>iPad / iPhone</b> : Réglages › Accessibilité › Contenu énoncé › Voix › Français (France) › touchez <b>Amélie</b> ou <b>Thomas</b> et téléchargez la version <b>Premium</b> ou <b>Améliorée</b>. Puis rouvrez l’appli.
+        <br>• <b>Android</b> : Paramètres › Synthèse vocale › Moteur Google › Français › installez les données vocales (choisissez une voix « haute qualité »).
+        <br>• <b>Ordinateur</b> : le navigateur Edge propose des voix « Natural » très réalistes (Denise, Henri, Vivienne…).
+        <br>• La voix la plus naturelle reste la vôtre : enregistrez-la dans l’onglet <b>Sons</b> (elle remplace la voix de synthèse).</div></div>
     <div class="reglage"><span>Bruitages</span>${choix('effets',true,'oui')}${choix('effets',false,'non')}</div>
     <h3>Progression</h3>
     <div class="reglage"><span>Réinitialiser</span><button class="choix danger" data-act="reinitialiser">Effacer la progression de cet enfant</button>
@@ -1999,19 +2012,19 @@ const ACTIONS = {
   effacerChiffre: () => saisirChiffre('efface'),
   validerNombre: () => { if(G && G.saisie) reponseCalcul(parseInt(G.saisie, 10), null); },
   direSolution: () => G && Voix.parler(carteCourante().solution, 0.9),
-  jetons: () => { S.reglages.jetons = !S.reglages.jetons; sauver();
-    const j = $('#jetons'); if(j) j.innerHTML = jetonsHTML(carteCourante());
-    const b = $('#btnJetons'); if(b) b.textContent = S.reglages.jetons ? '🔵' : '⚪'; },
   reinitialiser: async () => {
     if(!await confirmer(`Effacer la progression, les scores et le temps de jeu de ${nomProfil(S)} ?`)) return;
     BASE.profils[BASE.actif] = profilVide(S.profil.prenom, S.profil.avatar); activer(BASE.actif); sauver(); ouvrirParent('stats');
   }
 };
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-monde],[data-act],[data-niv],[data-mode],[data-ponglet],[data-pniveau],[data-pjouer],[data-penreg],[data-psuppr],[data-preg],[data-pavatar],[data-profil],[data-nvavatar],[data-etprofil],[data-psupprprofil]');
+  const el = e.target.closest('[data-pvoix],[data-pecoutervoix],[data-monde],[data-act],[data-niv],[data-mode],[data-ponglet],[data-pniveau],[data-pjouer],[data-penreg],[data-psuppr],[data-preg],[data-pavatar],[data-profil],[data-nvavatar],[data-etprofil],[data-psupprprofil]');
   if(!el) return;
   const d = el.dataset;
   if(d.act && ACTIONS[d.act]) return ACTIONS[d.act](el);
+  if(d.pvoix !== undefined){ S.reglages.voix = d.pvoix; sauver(); Voix.choisir(); Voix.parler('Bonjour ! Je vais lire avec toi. Trois plus quatre, ça fait sept.'); return ouvrirParent('reglages'); }
+  if(d.pecoutervoix !== undefined){ const v = Voix.liste().find(x => x.voiceURI === d.pecoutervoix), avant = Voix.voix;
+    Voix.voix = v || avant; Voix.parler('Bonjour ! Je vais lire avec toi. Le chat mange la souris.').then(() => { Voix.voix = avant; }); return; }
   if(d.monde){ BASE.reglages.monde = d.monde; sauver(); Voix.parler(d.monde === 'maths' ? 'Compter !' : 'Lire !', 0.95); return ecranAccueil(); }
   if(d.profil){ activer(d.profil); sauver(); Voix.parler(`Bonjour ${nomProfil(S)} !`, 0.95); return ecranAccueil(); }
   if(d.nvavatar){ nvAvatar = d.nvavatar; $$('[data-nvavatar]').forEach(b => b.classList.toggle('actif', b === el)); return; }
@@ -2055,7 +2068,6 @@ document.addEventListener('input', e => {
   if(e.target.id === 'pPrenom'){ S.profil.prenom = e.target.value.trim(); sauver(); }
 });
 document.addEventListener('change', e => {
-  if(e.target.id === 'pVoix'){ S.reglages.voix = e.target.value; sauver(); Voix.choisir(); }
 });
 /* Débloque l'audio (iOS) au premier contact */
 document.addEventListener('pointerdown', function deverrouillerAudio(){

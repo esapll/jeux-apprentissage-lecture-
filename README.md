@@ -25,7 +25,7 @@ Deux modes, corrigés automatiquement (jamais punitif : 2e essai = « presque »
 - **CHOISIR** : toucher la bonne réponse parmi 4 nombres proches ;
 - **TAPER** : taper le résultat sur un pavé numérique (ou au clavier).
 
-Des jetons dans des cadres de 10 aident à compter (bleus + orange pour ajouter, barrés pour enlever) ; le bouton 🔵 les masque.
+Pas de jetons ni d’aide visuelle : l’enfant calcule en autonomie (dans sa tête ou sur ses doigts).
 Les bornes se règlent dans `EPOQUES_MATHS` (`op`, `max`, `min`).
 
 ## Modifier le contenu

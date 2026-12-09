@@ -205,7 +205,7 @@ const ok = (cond, msg) => { console.log((cond ? '  ✔ ' : '  ✘ ') + msg); if(
   await lancer('m1', 'choisir', 'm1:3+4');
   await page.waitForSelector('.reponse');
   ok(await page.locator('.reponse').count() === 4 && await page.locator('.reponse[data-val="7"]').count() === 1, '4 réponses dont la bonne');
-  ok(await page.locator('.case-j i.j1').count() === 3 && await page.locator('.case-j i.j2').count() === 4, 'jetons : 3 bleus + 4 orange');
+  ok(await page.locator('.case-j, .cadre10, [data-act="jetons"]').count() === 0, 'pas de jetons : calcul en autonomie');
   await page.screenshot({ path: OUT + '/15-choisir.png' });
   const faux = await page.locator('.reponse:not([data-val="7"])').first();
   await faux.tap(); await page.waitForTimeout(200);
@@ -217,7 +217,7 @@ const ok = (cond, msg) => { console.log((cond ? '  ✔ ' : '  ✘ ') + msg); if(
   ok(true, 'passage automatique au calcul suivant');
   await lancer('m4', 'taper', 'm4:15-7');
   await page.waitForSelector('.clavier');
-  ok(await page.locator('.cadre10').count() === 2 && await page.locator('.case-j i.barre').count() === 7, 'soustraction jusqu’à 20 : 2 cadres, 7 jetons barrés');
+  ok(/15\s*−\s*7/.test(await page.textContent('.operation')), 'soustraction jusqu’à 20 affichée (15 − 7)');
   await page.tap('[data-act="chiffre"][data-val="8"]');
   ok(await page.textContent('#trou') === '8', 'pavé numérique : le chiffre s’affiche');
   await page.screenshot({ path: OUT + '/16-taper.png' });
@@ -245,6 +245,15 @@ const ok = (cond, msg) => { console.log((cond ? '  ✔ ' : '  ✘ ') + msg); if(
   await page.waitForTimeout(300);
   await page.screenshot({ path: OUT + '/19-etoiles.png' });
   await page.evaluate(() => { BASE.reglages.monde = 'lecture'; sauver(); ecranAccueil(); });
+
+  console.log('9 ter. Choix de la voix la plus naturelle');
+  const ordre = await page.evaluate(() => {
+    const f = (name, lang, localService = true) => ({ name, lang, localService, voiceURI: name });
+    const vs = [f('Grandma (French (France))', 'fr-FR'), f('Thomas', 'fr-FR'), f('Amélie (Premium)', 'fr-CA'), f('Thomas (Enhanced)', 'fr-FR'),
+      f('Microsoft Denise Online (Natural) - French (France)', 'fr-FR', false), f('Google français', 'fr-FR', false)];
+    return vs.sort((a, b) => Voix.note(b) - Voix.note(a)).map(v => v.name);
+  });
+  ok(/Premium|Natural/.test(ordre[0]) && ordre[ordre.length - 1].startsWith('Grandma'), 'voix Premium/Natural en tête, voix gadget en dernier : ' + ordre[0]);
 
   console.log('10. Mode parent (appui long 3 s) + IndexedDB');
   const cad = await centre(page.locator('#cadenas'));
