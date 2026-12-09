@@ -475,10 +475,10 @@ table.niv td,table.niv th{padding:8px;border-bottom:1px solid #e7dcc6;text-align
 .calcul.taper{flex-direction:row;justify-content:center;gap:28px;}
 .calc-haut{display:flex;align-items:center;gap:24px;}
 .calcul .carte.grande.calc-carte{flex-direction:column;gap:3vh;height:min(46vh,420px);}
-.calcul .operation{font-size:min(18vh,150px);}
+.calcul .operation{font-size:min(18vh,8.5vw,150px);}
 .calcul.taper .carte.grande.calc-carte{width:min(48vw,640px);height:min(50vh,420px);}
 .operation{font-family:var(--police-lecture);font-weight:800;font-size:min(14vh,118px);line-height:1;color:#1f2937;white-space:nowrap;}
-.calcul.taper .operation{font-size:min(11vh,6.4vw);}
+.calcul.taper .operation{font-size:min(11vh,6vw);}
 .operation .op{color:#c2410c;}
 .trou{display:inline-block;min-width:1.3em;text-align:center;border-bottom:.07em dashed #b8a27a;color:#b8a27a;}
 .trou.saisi{color:#1f2937;} .trou.juste{color:#16a34a;border-color:#16a34a;} .trou.solution{color:#d97706;border-color:#d97706;}
@@ -1767,6 +1767,7 @@ function rendreChoisir(c){
       <div class="reponses">${propositions(c).map(n => `<button class="btn reponse" data-act="repondre" data-val="${n}">${n}</button>`).join('')}</div>
       <div class="suite" id="suite"></div>
     </div>`;
+  ajusterOperation();
   plusTard(() => jouerCarte(c), 350);
 }
 function rendreTaper(c){
@@ -1780,9 +1781,20 @@ function rendreTaper(c){
         <button class="btn oui" data-act="validerNombre" aria-label="Valider">✓</button></div>
       <div class="suite" id="suite"></div>
     </div>`;
+  ajusterOperation();
   plusTard(() => jouerCarte(c), 350);
 }
-function majSaisie(){ const t = $('#trou'); if(t){ t.textContent = G.saisie || '?'; t.classList.toggle('saisi', !!G.saisie); } }
+/** Filet de sécurité : réduit le calcul s'il dépasse de l'encadré (petits écrans, portrait). */
+function ajusterOperation(){
+  const o = $('.operation'), k = $('#carte');
+  if(!o || !k) return;
+  o.style.fontSize = '';
+  const place = k.clientWidth - 40;
+  let taille = parseFloat(getComputedStyle(o).fontSize);
+  for(let n = 0; n < 30 && o.scrollWidth > place && taille > 24; n++){ taille *= 0.92; o.style.fontSize = taille + 'px'; }
+}
+addEventListener('resize', () => { if(ecranActuel === 'jeu') ajusterOperation(); });
+function majSaisie(){ const t = $('#trou'); if(t){ t.textContent = G.saisie || '?'; t.classList.toggle('saisi', !!G.saisie); ajusterOperation(); } }
 function saisirChiffre(ch){
   if(!G || G.verrou || G.mode !== 'taper') return;
   if(ch === 'efface') G.saisie = G.saisie.slice(0, -1);
@@ -1795,7 +1807,7 @@ function reponseCalcul(val, bouton){
   const c = carteCourante(), trou = $('#trou');
   if(val === c.r){
     G.verrou = true;
-    trou.textContent = c.r; trou.classList.add('juste');
+    trou.textContent = c.r; trou.classList.add('juste'); ajusterOperation();
     if(bouton) bouton.classList.add('juste');
     noterCarte(G.erreurs === 0 ? 'ok' : 'presque');
     if(G.erreurs === 0) feter(); else { Sfx.succes(); confettis(); }
@@ -1813,7 +1825,7 @@ function reponseCalcul(val, bouton){
 function solutionCalcul(){
   const c = carteCourante(), trou = $('#trou');
   G.verrou = true;
-  trou.textContent = c.r; trou.classList.add('solution');
+  trou.textContent = c.r; trou.classList.add('solution'); ajusterOperation();
   $$('.reponse').forEach(b => { if(+b.dataset.val === c.r) b.classList.add('juste'); });
   noterCarte('vu');
   Voix.parler(c.solution, 0.9);
